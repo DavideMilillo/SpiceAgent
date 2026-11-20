@@ -62,10 +62,13 @@ def get_llm(provider: str, model_name: str = None):
         from langchain_openai import ChatOpenAI
         m_name = model_name or "gpt-4o"
         print(f"Using OpenAI Provider with model: {m_name}")
+        if any(m_name.startswith(p) for p in ["gpt-6", "gpt-5", "o1", "o3"]):
+            return ChatOpenAI(model=m_name, use_responses_api=True)
         return ChatOpenAI(model=m_name, temperature=0.1)
 
 def run_discrete_sizing(provider: str = "openai", model_name: str = None, max_iterations: int = 12):
-    provider_tag = f"_{provider}"
+    tag = model_name.replace("-", "_").replace(".", "_") if (model_name and model_name not in ["gpt-4o", "gemini-3.5-flash"]) else provider
+    provider_tag = f"_{tag}"
     results_dir = os.path.join(script_dir, "results", f"discrete_sizing{provider_tag}")
     os.makedirs(results_dir, exist_ok=True)
     tracker = BenchmarkTracker(f"Discrete_Sizing{provider_tag}", results_dir)
@@ -303,6 +306,7 @@ def run_discrete_sizing(provider: str = "openai", model_name: str = None, max_it
         print(f"\n--- Sizer Iteration {iteration} ---")
         tracker.total_llm_calls += 1
         ai_msg = model.invoke(messages)
+        tracker.log_llm_usage(ai_msg)
         messages.append(ai_msg)
         
         if ai_msg.content:
