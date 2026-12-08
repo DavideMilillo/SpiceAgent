@@ -81,6 +81,14 @@ agent = PowerAgentV3()
 agent.optimize(circuit_path="path/to/my_circuit.asc")
 ```
 
+## Demo Video 🎥
+
+A screen-recorded demonstration of SpiceAgent optimizing a non-linear Buck converter in **Live Mode** (the LTspice schematic refreshing on screen as the agent reasons and iterates) is available here:
+
+➡️ [SpiceAgent Buck converter Live Mode demo](https://github.com/DavideMilillo/SpiceAgent/releases/tag/video_Demo)
+
+The video was produced by running the unattended `demo_v4.py` script with the `gpt-4o` model.
+
 ## Project Structure
 
 ### 📦 SpiceAgent Package (New Standard)
